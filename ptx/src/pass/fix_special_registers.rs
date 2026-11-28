@@ -116,11 +116,15 @@ impl<'a, 'b, 'input> SpecialRegisterResolver<'a, 'input> {
         vector_index: Option<u8>,
         is_dst: bool,
     ) -> Result<Option<SpirvWord>, TranslateError> {
-        if let Some(sreg) = self.special_registers.get(name) {
+        if let Some((sreg, implicit_arg)) = self.special_registers.get(name) {
             if is_dst {
                 return Err(error_mismatched_type());
             }
-            let input_arguments = match (vector_index, sreg.get_function_input_type()) {
+            let argument = match (vector_index, implicit_arg) {
+                (Some(_), Some(_)) => return Err(error_mismatched_type()),
+                (vector_index, implicit_arg) => vector_index.or(implicit_arg),
+            };
+            let input_arguments = match (argument, sreg.get_function_input_type()) {
                 (Some(idx), Some(inp_type)) => {
                     if inp_type != ast::ScalarType::U8 {
                         return Err(TranslateError::Unreachable);

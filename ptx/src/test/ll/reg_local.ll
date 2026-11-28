@@ -1,37 +1,37 @@
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @reg_local(ptr addrspace(4) byref(i64) %"46", ptr addrspace(4) byref(i64) %"47") #0 {
-  %"13" = alloca [8 x i8], align 8, addrspace(5)
-  %"48" = alloca i64, align 8, addrspace(5)
-  %"49" = alloca i64, align 8, addrspace(5)
-  %"50" = alloca i64, align 8, addrspace(5)
+define amdgpu_kernel void @reg_local(ptr addrspace(4) byref(i64) %"81", ptr addrspace(4) byref(i64) %"82") #0 {
+  %"45" = alloca [8 x i8], align 8, addrspace(5)
+  %"83" = alloca i64, align 8, addrspace(5)
+  %"84" = alloca i64, align 8, addrspace(5)
+  %"85" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"45"
+  br label %"80"
 
-"45":                                             ; preds = %1
+"80":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  %2 = load i64, ptr addrspace(4) %"46", align 8
-  store i64 %2, ptr addrspace(5) %"48", align 8
-  %3 = load i64, ptr addrspace(4) %"47", align 8
-  store i64 %3, ptr addrspace(5) %"49", align 8
-  %4 = load i64, ptr addrspace(5) %"48", align 8
-  %"60" = inttoptr i64 %4 to ptr addrspace(1)
-  %5 = load i64, ptr addrspace(1) %"60", align 8
-  store i64 %5, ptr addrspace(5) %"50", align 8
-  %6 = load i64, ptr addrspace(5) %"50", align 8
-  %"40" = add i64 %6, 1
-  %"61" = addrspacecast ptr addrspace(5) %"13" to ptr
-  store i64 %"40", ptr %"61", align 8
-  %"63" = addrspacecast ptr addrspace(5) %"13" to ptr
-  %"42" = getelementptr inbounds i8, ptr %"63", i64 0
-  %7 = load i64, ptr %"42", align 8
-  store i64 %7, ptr addrspace(5) %"50", align 8
-  %8 = load i64, ptr addrspace(5) %"49", align 8
-  %"65" = inttoptr i64 %8 to ptr addrspace(1)
-  %"44" = getelementptr inbounds i8, ptr addrspace(1) %"65", i64 0
-  %9 = load i64, ptr addrspace(5) %"50", align 8
-  store i64 %9, ptr addrspace(1) %"44", align 8
+  %2 = load i64, ptr addrspace(4) %"81", align 8
+  store i64 %2, ptr addrspace(5) %"83", align 8
+  %3 = load i64, ptr addrspace(4) %"82", align 8
+  store i64 %3, ptr addrspace(5) %"84", align 8
+  %4 = load i64, ptr addrspace(5) %"83", align 8
+  %"95" = inttoptr i64 %4 to ptr addrspace(1)
+  %5 = load i64, ptr addrspace(1) %"95", align 8
+  store i64 %5, ptr addrspace(5) %"85", align 8
+  %6 = load i64, ptr addrspace(5) %"85", align 8
+  %"75" = add i64 %6, 1
+  %"96" = addrspacecast ptr addrspace(5) %"45" to ptr
+  store i64 %"75", ptr %"96", align 8
+  %"98" = addrspacecast ptr addrspace(5) %"45" to ptr
+  %"77" = getelementptr inbounds i8, ptr %"98", i64 0
+  %7 = load i64, ptr %"77", align 8
+  store i64 %7, ptr addrspace(5) %"85", align 8
+  %8 = load i64, ptr addrspace(5) %"84", align 8
+  %"100" = inttoptr i64 %8 to ptr addrspace(1)
+  %"79" = getelementptr inbounds i8, ptr addrspace(1) %"100", i64 0
+  %9 = load i64, ptr addrspace(5) %"85", align 8
+  store i64 %9, ptr addrspace(1) %"79", align 8
   ret void
 }
 

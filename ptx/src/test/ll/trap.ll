@@ -1,11 +1,11 @@
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @trap(ptr addrspace(4) byref(i64) %"37", ptr addrspace(4) byref(i64) %"38") #0 {
+define amdgpu_kernel void @trap(ptr addrspace(4) byref(i64) %"72", ptr addrspace(4) byref(i64) %"73") #0 {
   br label %1
 
 1:                                                ; preds = %0
-  br label %"35"
+  br label %"70"
 
-"35":                                             ; preds = %1
+"70":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
   call void @llvm.trap()
   unreachable

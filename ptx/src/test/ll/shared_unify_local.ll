@@ -2,24 +2,24 @@
 @shared_mod = external addrspace(3) global i64, align 4
 
 ; Function Attrs: denormal_fpenv(dynamic)
-define hidden i64 @add(i64 %"13") #0 {
-  %"56" = alloca i64, align 8, addrspace(5)
-  %"57" = alloca i64, align 8, addrspace(5)
+define hidden i64 @add(i64 %"45") #0 {
+  %"91" = alloca i64, align 8, addrspace(5)
+  %"92" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"51"
+  br label %"86"
 
-"51":                                             ; preds = %1
+"86":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  store i64 %"13", ptr addrspace(3) @shared_mod, align 8
+  store i64 %"45", ptr addrspace(3) @shared_mod, align 8
   %2 = load i64, ptr addrspace(3) @shared_mod, align 8
-  store i64 %2, ptr addrspace(5) %"57", align 8
+  store i64 %2, ptr addrspace(5) %"92", align 8
   %3 = load i64, ptr addrspace(3) @shared_ex, align 8
-  %4 = load i64, ptr addrspace(5) %"57", align 8
-  %"81" = add i64 %3, %4
-  store i64 %"81", ptr addrspace(5) %"56", align 8
-  %5 = load i64, ptr addrspace(5) %"56", align 8
+  %4 = load i64, ptr addrspace(5) %"92", align 8
+  %"116" = add i64 %3, %4
+  store i64 %"116", ptr addrspace(5) %"91", align 8
+  %5 = load i64, ptr addrspace(5) %"91", align 8
   ret i64 %5
 }
 
@@ -27,62 +27,62 @@ define hidden i64 @add(i64 %"13") #0 {
 declare void @llvm.amdgcn.s.dcache.inv() #1
 
 ; Function Attrs: denormal_fpenv(dynamic)
-define hidden i64 @set_shared_temp1(i64 %"18", i64 %"19") #0 {
-  %"61" = alloca i64, align 8, addrspace(5)
+define hidden i64 @set_shared_temp1(i64 %"50", i64 %"51") #0 {
+  %"96" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"52"
+  br label %"87"
 
-"52":                                             ; preds = %1
+"87":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  store i64 %"18", ptr addrspace(3) @shared_ex, align 8
-  %"62" = call i64 @add(i64 %"19")
-  store i64 %"62", ptr addrspace(5) %"61", align 8
-  br label %"53"
+  store i64 %"50", ptr addrspace(3) @shared_ex, align 8
+  %"97" = call i64 @add(i64 %"51")
+  store i64 %"97", ptr addrspace(5) %"96", align 8
+  br label %"88"
 
-"53":                                             ; preds = %"52"
-  %2 = load i64, ptr addrspace(5) %"61", align 8
+"88":                                             ; preds = %"87"
+  %2 = load i64, ptr addrspace(5) %"96", align 8
   ret i64 %2
 }
 
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @shared_unify_local(ptr addrspace(4) byref(i64) %"63", ptr addrspace(4) byref(i64) %"64") #2 {
-  %"65" = alloca i64, align 8, addrspace(5)
-  %"66" = alloca i64, align 8, addrspace(5)
-  %"67" = alloca i64, align 8, addrspace(5)
-  %"68" = alloca i64, align 8, addrspace(5)
+define amdgpu_kernel void @shared_unify_local(ptr addrspace(4) byref(i64) %"98", ptr addrspace(4) byref(i64) %"99") #2 {
+  %"100" = alloca i64, align 8, addrspace(5)
+  %"101" = alloca i64, align 8, addrspace(5)
+  %"102" = alloca i64, align 8, addrspace(5)
+  %"103" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"54"
+  br label %"89"
 
-"54":                                             ; preds = %1
+"89":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  %2 = load i64, ptr addrspace(4) %"63", align 8
-  store i64 %2, ptr addrspace(5) %"65", align 8
-  %3 = load i64, ptr addrspace(4) %"64", align 8
-  store i64 %3, ptr addrspace(5) %"66", align 8
-  %4 = load i64, ptr addrspace(5) %"65", align 8
-  %"84" = inttoptr i64 %4 to ptr addrspace(1)
-  %5 = load i64, ptr addrspace(1) %"84", align 8
-  store i64 %5, ptr addrspace(5) %"67", align 8
-  %6 = load i64, ptr addrspace(5) %"65", align 8
-  %"85" = inttoptr i64 %6 to ptr addrspace(1)
-  %"50" = getelementptr inbounds i8, ptr addrspace(1) %"85", i64 8
-  %7 = load i64, ptr addrspace(1) %"50", align 8
-  store i64 %7, ptr addrspace(5) %"68", align 8
-  %8 = load i64, ptr addrspace(5) %"67", align 8
-  %9 = load i64, ptr addrspace(5) %"68", align 8
-  %"86" = call i64 @set_shared_temp1(i64 %8, i64 %9)
-  store i64 %"86", ptr addrspace(5) %"68", align 8
-  br label %"55"
+  %2 = load i64, ptr addrspace(4) %"98", align 8
+  store i64 %2, ptr addrspace(5) %"100", align 8
+  %3 = load i64, ptr addrspace(4) %"99", align 8
+  store i64 %3, ptr addrspace(5) %"101", align 8
+  %4 = load i64, ptr addrspace(5) %"100", align 8
+  %"119" = inttoptr i64 %4 to ptr addrspace(1)
+  %5 = load i64, ptr addrspace(1) %"119", align 8
+  store i64 %5, ptr addrspace(5) %"102", align 8
+  %6 = load i64, ptr addrspace(5) %"100", align 8
+  %"120" = inttoptr i64 %6 to ptr addrspace(1)
+  %"85" = getelementptr inbounds i8, ptr addrspace(1) %"120", i64 8
+  %7 = load i64, ptr addrspace(1) %"85", align 8
+  store i64 %7, ptr addrspace(5) %"103", align 8
+  %8 = load i64, ptr addrspace(5) %"102", align 8
+  %9 = load i64, ptr addrspace(5) %"103", align 8
+  %"121" = call i64 @set_shared_temp1(i64 %8, i64 %9)
+  store i64 %"121", ptr addrspace(5) %"103", align 8
+  br label %"90"
 
-"55":                                             ; preds = %"54"
-  %10 = load i64, ptr addrspace(5) %"66", align 8
-  %11 = load i64, ptr addrspace(5) %"68", align 8
-  %"88" = inttoptr i64 %10 to ptr
-  store i64 %11, ptr %"88", align 8
+"90":                                             ; preds = %"89"
+  %10 = load i64, ptr addrspace(5) %"101", align 8
+  %11 = load i64, ptr addrspace(5) %"103", align 8
+  %"123" = inttoptr i64 %10 to ptr
+  store i64 %11, ptr %"123", align 8
   ret void
 }
 

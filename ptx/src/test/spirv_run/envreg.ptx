@@ -1,0 +1,60 @@
+// Cooperative groups grid.sync() as emitted by nvcc: %envreg1:%envreg2 is the
+// address of the grid sync workspace, the counter lives at offset 4.
+// Single block, so block 0 adds 0x80000001 - 1 and the top bit flips.
+.version 8.5
+.target sm_70
+.address_size 64
+
+.visible .entry envreg(
+	.param .u64 input,
+	.param .u64 output
+)
+{
+	.reg .u32 	    hi;
+	.reg .u32 	    lo;
+	.reg .u32 	    unused0;
+	.reg .u32 	    unused3;
+	.reg .u32 	    old;
+	.reg .u32 	    current;
+	.reg .u32 	    temp;
+	.reg .u64 	    hi64;
+	.reg .u64 	    lo64;
+	.reg .u64 	    workspace;
+	.reg .u64 	    counter_addr;
+	.reg .u64 	    out_addr;
+	.reg .pred 	    not_null;
+	.reg .pred 	    waiting;
+
+	ld.param.u64 	out_addr, [output];
+
+	mov.u32         hi, %envreg1;
+	mov.u32         lo, %envreg2;
+	mov.u32         unused0, %envreg0;
+	mov.u32         unused3, %envreg3;
+	cvt.u64.u32     hi64, hi;
+	cvt.u64.u32     lo64, lo;
+	bfi.b64         workspace, hi64, lo64, 32, 32;
+	setp.ne.u64     not_null, workspace, 0;
+	selp.u32        temp, 1, 0, not_null;
+	st.u32          [out_addr], temp;
+	or.b32          temp, unused0, unused3;
+	st.u32          [out_addr+4], temp;
+	add.u64         counter_addr, workspace, 4;
+
+	atom.add.release.gpu.u32 old, [counter_addr], 2147483648;
+SYNC1:
+	ld.acquire.gpu.u32 current, [counter_addr];
+	xor.b32         temp, current, old;
+	setp.gt.s32     waiting, temp, -1;
+	@waiting bra    SYNC1;
+	st.u32          [out_addr+8], current;
+
+	atom.add.release.gpu.u32 old, [counter_addr], 2147483648;
+SYNC2:
+	ld.acquire.gpu.u32 current, [counter_addr];
+	xor.b32         temp, current, old;
+	setp.gt.s32     waiting, temp, -1;
+	@waiting bra    SYNC2;
+	st.u32          [out_addr+12], current;
+	ret;
+}

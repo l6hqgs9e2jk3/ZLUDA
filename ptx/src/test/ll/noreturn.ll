@@ -3,9 +3,9 @@ define amdgpu_kernel void @noreturn() #0 {
   br label %1
 
 1:                                                ; preds = %0
-  br label %"33"
+  br label %"68"
 
-"33":                                             ; preds = %1
+"68":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
   call void @llvm.trap()
   unreachable

@@ -8,156 +8,156 @@ declare hidden <4 x i32> @__zluda_ptx_impl_ldmatrix_m8n8_x4_trans_b16(ptr addrsp
 declare hidden i32 @__zluda_ptx_impl_sreg_tid(i8) #0
 
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @ldmatrix_trans(ptr addrspace(4) byref(i64) %"91") #1 {
-  %"92" = alloca i64, align 8, addrspace(5)
-  %"93" = alloca i32, align 4, addrspace(5)
-  %"94" = alloca i64, align 8, addrspace(5)
-  %"95" = alloca i64, align 8, addrspace(5)
-  %"96" = alloca i32, align 4, addrspace(5)
-  %"97" = alloca i64, align 8, addrspace(5)
-  %"98" = alloca i32, align 4, addrspace(5)
-  %"99" = alloca i64, align 8, addrspace(5)
-  %"100" = alloca i64, align 8, addrspace(5)
-  %"101" = alloca i32, align 4, addrspace(5)
-  %"102" = alloca i32, align 4, addrspace(5)
-  %"103" = alloca i32, align 4, addrspace(5)
-  %"104" = alloca i32, align 4, addrspace(5)
-  %"105" = alloca <2 x i16>, align 4, addrspace(5)
-  %"106" = alloca <2 x i16>, align 4, addrspace(5)
-  %"107" = alloca <2 x i16>, align 4, addrspace(5)
-  %"108" = alloca <2 x i16>, align 4, addrspace(5)
-  %"113" = alloca i1, align 1, addrspace(5)
+define amdgpu_kernel void @ldmatrix_trans(ptr addrspace(4) byref(i64) %"126") #1 {
+  %"127" = alloca i64, align 8, addrspace(5)
+  %"128" = alloca i32, align 4, addrspace(5)
+  %"129" = alloca i64, align 8, addrspace(5)
+  %"130" = alloca i64, align 8, addrspace(5)
+  %"131" = alloca i32, align 4, addrspace(5)
+  %"132" = alloca i64, align 8, addrspace(5)
+  %"133" = alloca i32, align 4, addrspace(5)
+  %"134" = alloca i64, align 8, addrspace(5)
+  %"135" = alloca i64, align 8, addrspace(5)
+  %"136" = alloca i32, align 4, addrspace(5)
+  %"137" = alloca i32, align 4, addrspace(5)
+  %"138" = alloca i32, align 4, addrspace(5)
+  %"139" = alloca i32, align 4, addrspace(5)
+  %"140" = alloca <2 x i16>, align 4, addrspace(5)
+  %"141" = alloca <2 x i16>, align 4, addrspace(5)
+  %"142" = alloca <2 x i16>, align 4, addrspace(5)
+  %"143" = alloca <2 x i16>, align 4, addrspace(5)
+  %"148" = alloca i1, align 1, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"89"
+  br label %"124"
 
-"89":                                             ; preds = %1
+"124":                                            ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  %2 = load i64, ptr addrspace(4) %"91", align 8
-  store i64 %2, ptr addrspace(5) %"92", align 8
-  %"58" = call i32 @__zluda_ptx_impl_sreg_tid(i8 0)
-  store i32 %"58", ptr addrspace(5) %"93", align 4
-  %3 = load i32, ptr addrspace(5) %"93", align 4
-  %"111" = zext i32 %3 to i64
-  store i64 %"111", ptr addrspace(5) %"94", align 8
-  %4 = load i32, ptr addrspace(5) %"93", align 4
+  %2 = load i64, ptr addrspace(4) %"126", align 8
+  store i64 %2, ptr addrspace(5) %"127", align 8
+  %"93" = call i32 @__zluda_ptx_impl_sreg_tid(i8 0)
+  store i32 %"93", ptr addrspace(5) %"128", align 4
+  %3 = load i32, ptr addrspace(5) %"128", align 4
+  %"146" = zext i32 %3 to i64
+  store i64 %"146", ptr addrspace(5) %"129", align 8
+  %4 = load i32, ptr addrspace(5) %"128", align 4
   %5 = icmp uge i32 %4, 32
-  store i1 %5, ptr addrspace(5) %"113", align 1
-  %6 = load i1, ptr addrspace(5) %"113", align 1
-  br i1 %6, label %"14", label %"34"
+  store i1 %5, ptr addrspace(5) %"148", align 1
+  %6 = load i1, ptr addrspace(5) %"148", align 1
+  br i1 %6, label %"46", label %"66"
 
-"34":                                             ; preds = %"89"
-  store i64 ptrtoint (ptr addrspace(1) @values_g to i64), ptr addrspace(5) %"95", align 8
-  %7 = load i64, ptr addrspace(5) %"94", align 8
-  %8 = load i64, ptr addrspace(5) %"95", align 8
+"66":                                             ; preds = %"124"
+  store i64 ptrtoint (ptr addrspace(1) @values_g to i64), ptr addrspace(5) %"130", align 8
+  %7 = load i64, ptr addrspace(5) %"129", align 8
+  %8 = load i64, ptr addrspace(5) %"130", align 8
   %9 = mul i64 %7, 16
-  %"118" = add i64 %9, %8
-  store i64 %"118", ptr addrspace(5) %"95", align 8
-  %10 = load i64, ptr addrspace(5) %"95", align 8
-  %"171" = inttoptr i64 %10 to ptr addrspace(1)
-  %11 = load <2 x i64>, ptr addrspace(1) %"171", align 16
-  %"172" = extractelement <2 x i64> %11, i8 0
-  %"173" = extractelement <2 x i64> %11, i8 1
-  store i64 %"172", ptr addrspace(5) %"99", align 8
-  store i64 %"173", ptr addrspace(5) %"100", align 8
-  store i32 ptrtoint (ptr addrspace(3) @values_s to i32), ptr addrspace(5) %"96", align 4
-  %12 = load i32, ptr addrspace(5) %"93", align 4
-  %13 = load i32, ptr addrspace(5) %"96", align 4
+  %"153" = add i64 %9, %8
+  store i64 %"153", ptr addrspace(5) %"130", align 8
+  %10 = load i64, ptr addrspace(5) %"130", align 8
+  %"206" = inttoptr i64 %10 to ptr addrspace(1)
+  %11 = load <2 x i64>, ptr addrspace(1) %"206", align 16
+  %"207" = extractelement <2 x i64> %11, i8 0
+  %"208" = extractelement <2 x i64> %11, i8 1
+  store i64 %"207", ptr addrspace(5) %"134", align 8
+  store i64 %"208", ptr addrspace(5) %"135", align 8
+  store i32 ptrtoint (ptr addrspace(3) @values_s to i32), ptr addrspace(5) %"131", align 4
+  %12 = load i32, ptr addrspace(5) %"128", align 4
+  %13 = load i32, ptr addrspace(5) %"131", align 4
   %14 = mul i32 %12, 16
-  %"175" = add i32 %14, %13
-  store i32 %"175", ptr addrspace(5) %"96", align 4
-  %15 = load i64, ptr addrspace(5) %"99", align 8
-  %16 = load i64, ptr addrspace(5) %"100", align 8
+  %"210" = add i32 %14, %13
+  store i32 %"210", ptr addrspace(5) %"131", align 4
+  %15 = load i64, ptr addrspace(5) %"134", align 8
+  %16 = load i64, ptr addrspace(5) %"135", align 8
   %17 = insertelement <2 x i64> undef, i64 %15, i8 0
-  %"63" = insertelement <2 x i64> %17, i64 %16, i8 1
-  %18 = load i32, ptr addrspace(5) %"96", align 4
-  %"179" = inttoptr i32 %18 to ptr addrspace(3)
-  store <2 x i64> %"63", ptr addrspace(3) %"179", align 16
-  store i32 ptrtoint (ptr addrspace(3) @values_s to i32), ptr addrspace(5) %"96", align 4
-  %19 = load i32, ptr addrspace(5) %"93", align 4
-  %20 = load i32, ptr addrspace(5) %"96", align 4
+  %"98" = insertelement <2 x i64> %17, i64 %16, i8 1
+  %18 = load i32, ptr addrspace(5) %"131", align 4
+  %"214" = inttoptr i32 %18 to ptr addrspace(3)
+  store <2 x i64> %"98", ptr addrspace(3) %"214", align 16
+  store i32 ptrtoint (ptr addrspace(3) @values_s to i32), ptr addrspace(5) %"131", align 4
+  %19 = load i32, ptr addrspace(5) %"128", align 4
+  %20 = load i32, ptr addrspace(5) %"131", align 4
   %21 = mul i32 %19, 16
-  %"181" = add i32 %21, %20
-  store i32 %"181", ptr addrspace(5) %"96", align 4
-  %22 = load i32, ptr addrspace(5) %"96", align 4
-  %"183" = inttoptr i32 %22 to ptr addrspace(3)
-  %"65" = call <4 x i32> @__zluda_ptx_impl_ldmatrix_m8n8_x4_trans_b16(ptr addrspace(3) %"183")
-  %"136" = extractelement <4 x i32> %"65", i8 0
-  %"137" = extractelement <4 x i32> %"65", i8 1
-  %"138" = extractelement <4 x i32> %"65", i8 2
-  %"139" = extractelement <4 x i32> %"65", i8 3
-  store i32 %"136", ptr addrspace(5) %"101", align 4
-  store i32 %"137", ptr addrspace(5) %"102", align 4
-  store i32 %"138", ptr addrspace(5) %"103", align 4
-  store i32 %"139", ptr addrspace(5) %"104", align 4
-  %23 = load i64, ptr addrspace(5) %"94", align 8
-  %24 = load i64, ptr addrspace(5) %"92", align 8
+  %"216" = add i32 %21, %20
+  store i32 %"216", ptr addrspace(5) %"131", align 4
+  %22 = load i32, ptr addrspace(5) %"131", align 4
+  %"218" = inttoptr i32 %22 to ptr addrspace(3)
+  %"100" = call <4 x i32> @__zluda_ptx_impl_ldmatrix_m8n8_x4_trans_b16(ptr addrspace(3) %"218")
+  %"171" = extractelement <4 x i32> %"100", i8 0
+  %"172" = extractelement <4 x i32> %"100", i8 1
+  %"173" = extractelement <4 x i32> %"100", i8 2
+  %"174" = extractelement <4 x i32> %"100", i8 3
+  store i32 %"171", ptr addrspace(5) %"136", align 4
+  store i32 %"172", ptr addrspace(5) %"137", align 4
+  store i32 %"173", ptr addrspace(5) %"138", align 4
+  store i32 %"174", ptr addrspace(5) %"139", align 4
+  %23 = load i64, ptr addrspace(5) %"129", align 8
+  %24 = load i64, ptr addrspace(5) %"127", align 8
   %25 = mul i64 %23, 32
-  %"140" = add i64 %25, %24
-  store i64 %"140", ptr addrspace(5) %"92", align 8
-  %26 = load i32, ptr addrspace(5) %"101", align 4
-  %"143" = bitcast i32 %26 to <2 x i16>
-  store <2 x i16> %"143", ptr addrspace(5) %"105", align 4
-  %27 = load <2 x i16>, ptr addrspace(5) %"105", align 4
-  %"67" = extractelement <2 x i16> %27, i8 0
-  %28 = load i64, ptr addrspace(5) %"92", align 8
-  %"185" = inttoptr i64 %28 to ptr
-  store i16 %"67", ptr %"185", align 2
-  %29 = load i64, ptr addrspace(5) %"92", align 8
-  %"186" = inttoptr i64 %29 to ptr
-  %"69" = getelementptr inbounds i8, ptr %"186", i64 4
-  %30 = load <2 x i16>, ptr addrspace(5) %"105", align 4
-  %"70" = extractelement <2 x i16> %30, i8 1
-  store i16 %"70", ptr %"69", align 2
-  %31 = load i32, ptr addrspace(5) %"102", align 4
-  %"149" = bitcast i32 %31 to <2 x i16>
-  store <2 x i16> %"149", ptr addrspace(5) %"106", align 4
-  %32 = load i64, ptr addrspace(5) %"92", align 8
-  %"188" = inttoptr i64 %32 to ptr
-  %"72" = getelementptr inbounds i8, ptr %"188", i64 8
-  %33 = load <2 x i16>, ptr addrspace(5) %"106", align 4
-  %"73" = extractelement <2 x i16> %33, i8 0
-  store i16 %"73", ptr %"72", align 2
-  %34 = load i64, ptr addrspace(5) %"92", align 8
-  %"189" = inttoptr i64 %34 to ptr
-  %"75" = getelementptr inbounds i8, ptr %"189", i64 12
-  %35 = load <2 x i16>, ptr addrspace(5) %"106", align 4
-  %"76" = extractelement <2 x i16> %35, i8 1
-  store i16 %"76", ptr %"75", align 2
-  %36 = load i32, ptr addrspace(5) %"103", align 4
-  %"155" = bitcast i32 %36 to <2 x i16>
-  store <2 x i16> %"155", ptr addrspace(5) %"107", align 4
-  %37 = load i64, ptr addrspace(5) %"92", align 8
-  %"191" = inttoptr i64 %37 to ptr
-  %"78" = getelementptr inbounds i8, ptr %"191", i64 16
-  %38 = load <2 x i16>, ptr addrspace(5) %"107", align 4
-  %"79" = extractelement <2 x i16> %38, i8 0
-  store i16 %"79", ptr %"78", align 2
-  %39 = load i64, ptr addrspace(5) %"92", align 8
-  %"192" = inttoptr i64 %39 to ptr
-  %"81" = getelementptr inbounds i8, ptr %"192", i64 20
-  %40 = load <2 x i16>, ptr addrspace(5) %"107", align 4
-  %"82" = extractelement <2 x i16> %40, i8 1
-  store i16 %"82", ptr %"81", align 2
-  %41 = load i32, ptr addrspace(5) %"104", align 4
-  %"161" = bitcast i32 %41 to <2 x i16>
-  store <2 x i16> %"161", ptr addrspace(5) %"108", align 4
-  %42 = load i64, ptr addrspace(5) %"92", align 8
-  %"194" = inttoptr i64 %42 to ptr
-  %"84" = getelementptr inbounds i8, ptr %"194", i64 24
-  %43 = load <2 x i16>, ptr addrspace(5) %"108", align 4
-  %"85" = extractelement <2 x i16> %43, i8 0
-  store i16 %"85", ptr %"84", align 2
-  %44 = load i64, ptr addrspace(5) %"92", align 8
-  %"195" = inttoptr i64 %44 to ptr
-  %"87" = getelementptr inbounds i8, ptr %"195", i64 28
-  %45 = load <2 x i16>, ptr addrspace(5) %"108", align 4
-  %"88" = extractelement <2 x i16> %45, i8 1
-  store i16 %"88", ptr %"87", align 2
-  br label %"14"
+  %"175" = add i64 %25, %24
+  store i64 %"175", ptr addrspace(5) %"127", align 8
+  %26 = load i32, ptr addrspace(5) %"136", align 4
+  %"178" = bitcast i32 %26 to <2 x i16>
+  store <2 x i16> %"178", ptr addrspace(5) %"140", align 4
+  %27 = load <2 x i16>, ptr addrspace(5) %"140", align 4
+  %"102" = extractelement <2 x i16> %27, i8 0
+  %28 = load i64, ptr addrspace(5) %"127", align 8
+  %"220" = inttoptr i64 %28 to ptr
+  store i16 %"102", ptr %"220", align 2
+  %29 = load i64, ptr addrspace(5) %"127", align 8
+  %"221" = inttoptr i64 %29 to ptr
+  %"104" = getelementptr inbounds i8, ptr %"221", i64 4
+  %30 = load <2 x i16>, ptr addrspace(5) %"140", align 4
+  %"105" = extractelement <2 x i16> %30, i8 1
+  store i16 %"105", ptr %"104", align 2
+  %31 = load i32, ptr addrspace(5) %"137", align 4
+  %"184" = bitcast i32 %31 to <2 x i16>
+  store <2 x i16> %"184", ptr addrspace(5) %"141", align 4
+  %32 = load i64, ptr addrspace(5) %"127", align 8
+  %"223" = inttoptr i64 %32 to ptr
+  %"107" = getelementptr inbounds i8, ptr %"223", i64 8
+  %33 = load <2 x i16>, ptr addrspace(5) %"141", align 4
+  %"108" = extractelement <2 x i16> %33, i8 0
+  store i16 %"108", ptr %"107", align 2
+  %34 = load i64, ptr addrspace(5) %"127", align 8
+  %"224" = inttoptr i64 %34 to ptr
+  %"110" = getelementptr inbounds i8, ptr %"224", i64 12
+  %35 = load <2 x i16>, ptr addrspace(5) %"141", align 4
+  %"111" = extractelement <2 x i16> %35, i8 1
+  store i16 %"111", ptr %"110", align 2
+  %36 = load i32, ptr addrspace(5) %"138", align 4
+  %"190" = bitcast i32 %36 to <2 x i16>
+  store <2 x i16> %"190", ptr addrspace(5) %"142", align 4
+  %37 = load i64, ptr addrspace(5) %"127", align 8
+  %"226" = inttoptr i64 %37 to ptr
+  %"113" = getelementptr inbounds i8, ptr %"226", i64 16
+  %38 = load <2 x i16>, ptr addrspace(5) %"142", align 4
+  %"114" = extractelement <2 x i16> %38, i8 0
+  store i16 %"114", ptr %"113", align 2
+  %39 = load i64, ptr addrspace(5) %"127", align 8
+  %"227" = inttoptr i64 %39 to ptr
+  %"116" = getelementptr inbounds i8, ptr %"227", i64 20
+  %40 = load <2 x i16>, ptr addrspace(5) %"142", align 4
+  %"117" = extractelement <2 x i16> %40, i8 1
+  store i16 %"117", ptr %"116", align 2
+  %41 = load i32, ptr addrspace(5) %"139", align 4
+  %"196" = bitcast i32 %41 to <2 x i16>
+  store <2 x i16> %"196", ptr addrspace(5) %"143", align 4
+  %42 = load i64, ptr addrspace(5) %"127", align 8
+  %"229" = inttoptr i64 %42 to ptr
+  %"119" = getelementptr inbounds i8, ptr %"229", i64 24
+  %43 = load <2 x i16>, ptr addrspace(5) %"143", align 4
+  %"120" = extractelement <2 x i16> %43, i8 0
+  store i16 %"120", ptr %"119", align 2
+  %44 = load i64, ptr addrspace(5) %"127", align 8
+  %"230" = inttoptr i64 %44 to ptr
+  %"122" = getelementptr inbounds i8, ptr %"230", i64 28
+  %45 = load <2 x i16>, ptr addrspace(5) %"143", align 4
+  %"123" = extractelement <2 x i16> %45, i8 1
+  store i16 %"123", ptr %"122", align 2
+  br label %"46"
 
-"14":                                             ; preds = %"34", %"89"
+"46":                                             ; preds = %"66", %"124"
   ret void
 }
 

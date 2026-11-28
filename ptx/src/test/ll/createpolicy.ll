@@ -1,14 +1,14 @@
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @createpolicy(ptr addrspace(4) byref(i64) %"37", ptr addrspace(4) byref(i64) %"38") #0 {
-  %"39" = alloca i64, align 8, addrspace(5)
+define amdgpu_kernel void @createpolicy(ptr addrspace(4) byref(i64) %"72", ptr addrspace(4) byref(i64) %"73") #0 {
+  %"74" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"36"
+  br label %"71"
 
-"36":                                             ; preds = %1
+"71":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  store i64 0, ptr addrspace(5) %"39", align 8
+  store i64 0, ptr addrspace(5) %"74", align 8
   ret void
 }
 

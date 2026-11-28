@@ -177,11 +177,19 @@ enum PtxSpecialRegister {
     LanemaskLt,
     LanemaskGe,
     Laneid,
+    // %envreg0..%envreg31, the index is passed to the implementation as an argument.
+    // CUDA uses %envreg1 (high half) and %envreg2 (low half) to pass the address of the
+    // cooperative groups grid sync workspace
+    Envreg,
 }
 
+const ENVREG_COUNT: u8 = 32;
+
 impl PtxSpecialRegister {
-    fn as_str(self) -> &'static str {
-        match self {
+    // Returns PTX names of this register, each with the implicit argument
+    // passed to the implementation function (if any)
+    fn names(self) -> Vec<(Cow<'static, str>, Option<u8>)> {
+        let name = match self {
             Self::Tid => "%tid",
             Self::Ntid => "%ntid",
             Self::Ctaid => "%ctaid",
@@ -191,7 +199,13 @@ impl PtxSpecialRegister {
             Self::LanemaskLt => "%lanemask_lt",
             Self::LanemaskGe => "%lanemask_ge",
             Self::Laneid => "%laneid",
-        }
+            Self::Envreg => {
+                return (0..ENVREG_COUNT)
+                    .map(|i| (Cow::Owned(format!("%envreg{}", i)), Some(i)))
+                    .collect()
+            }
+        };
+        vec![(Cow::Borrowed(name), None)]
     }
 
     fn get_type(self) -> ast::Type {
@@ -215,6 +229,7 @@ impl PtxSpecialRegister {
             PtxSpecialRegister::LanemaskLt => ast::ScalarType::U32,
             PtxSpecialRegister::LanemaskGe => ast::ScalarType::U32,
             PtxSpecialRegister::Laneid => ast::ScalarType::U32,
+            PtxSpecialRegister::Envreg => ast::ScalarType::U32,
         }
     }
 
@@ -223,7 +238,8 @@ impl PtxSpecialRegister {
             PtxSpecialRegister::Tid
             | PtxSpecialRegister::Ntid
             | PtxSpecialRegister::Ctaid
-            | PtxSpecialRegister::Nctaid => Some(ast::ScalarType::U8),
+            | PtxSpecialRegister::Nctaid
+            | PtxSpecialRegister::Envreg => Some(ast::ScalarType::U8),
             PtxSpecialRegister::Clock
             | PtxSpecialRegister::LanemaskLe
             | PtxSpecialRegister::LanemaskLt
@@ -243,6 +259,7 @@ impl PtxSpecialRegister {
             PtxSpecialRegister::LanemaskLe => "sreg_lanemask_le",
             PtxSpecialRegister::LanemaskGe => "sreg_lanemask_ge",
             PtxSpecialRegister::Laneid => "sreg_laneid",
+            PtxSpecialRegister::Envreg => "sreg_envreg",
         }
     }
 }
@@ -1025,29 +1042,25 @@ impl<'input> ScopeMarker<'input> {
 }
 
 struct SpecialRegistersMap {
-    reg_to_id: FxHashMap<PtxSpecialRegister, SpirvWord>,
-    id_to_reg: FxHashMap<SpirvWord, PtxSpecialRegister>,
+    id_to_reg: FxHashMap<SpirvWord, (PtxSpecialRegister, Option<u8>)>,
 }
 
 impl SpecialRegistersMap {
     fn new(resolver: &mut ScopedResolver) -> Result<Self, TranslateError> {
         let mut result = SpecialRegistersMap {
-            reg_to_id: FxHashMap::default(),
             id_to_reg: FxHashMap::default(),
         };
         for sreg in PtxSpecialRegister::iter() {
-            let text = sreg.as_str();
-            let id = resolver.add(
-                Cow::Borrowed(text),
-                Some((sreg.get_type(), ast::StateSpace::Reg)),
-            )?;
-            result.reg_to_id.insert(sreg, id);
-            result.id_to_reg.insert(id, sreg);
+            for (text, implicit_arg) in sreg.names() {
+                let id = resolver.add(text, Some((sreg.get_type(), ast::StateSpace::Reg)))?;
+                result.id_to_reg.insert(id, (sreg, implicit_arg));
+            }
         }
         Ok(result)
     }
 
-    fn get(&self, id: SpirvWord) -> Option<PtxSpecialRegister> {
+    // Returns the register and its implicit argument (e.g. 3 for %envreg3)
+    fn get(&self, id: SpirvWord) -> Option<(PtxSpecialRegister, Option<u8>)> {
         self.id_to_reg.get(&id).copied()
     }
 

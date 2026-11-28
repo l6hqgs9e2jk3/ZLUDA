@@ -1,37 +1,37 @@
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @bra(ptr addrspace(4) byref(i64) %"45", ptr addrspace(4) byref(i64) %"46") #0 {
-  %"47" = alloca i64, align 8, addrspace(5)
-  %"48" = alloca i64, align 8, addrspace(5)
-  %"49" = alloca i64, align 8, addrspace(5)
-  %"50" = alloca i64, align 8, addrspace(5)
+define amdgpu_kernel void @bra(ptr addrspace(4) byref(i64) %"80", ptr addrspace(4) byref(i64) %"81") #0 {
+  %"82" = alloca i64, align 8, addrspace(5)
+  %"83" = alloca i64, align 8, addrspace(5)
+  %"84" = alloca i64, align 8, addrspace(5)
+  %"85" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"44"
+  br label %"79"
 
-"44":                                             ; preds = %1
+"79":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  %2 = load i64, ptr addrspace(4) %"45", align 8
-  store i64 %2, ptr addrspace(5) %"47", align 8
-  %3 = load i64, ptr addrspace(4) %"46", align 8
-  store i64 %3, ptr addrspace(5) %"48", align 8
-  %4 = load i64, ptr addrspace(5) %"47", align 8
-  %"59" = inttoptr i64 %4 to ptr
-  %5 = load i64, ptr %"59", align 8
-  store i64 %5, ptr addrspace(5) %"49", align 8
-  br label %"13"
+  %2 = load i64, ptr addrspace(4) %"80", align 8
+  store i64 %2, ptr addrspace(5) %"82", align 8
+  %3 = load i64, ptr addrspace(4) %"81", align 8
+  store i64 %3, ptr addrspace(5) %"83", align 8
+  %4 = load i64, ptr addrspace(5) %"82", align 8
+  %"94" = inttoptr i64 %4 to ptr
+  %5 = load i64, ptr %"94", align 8
+  store i64 %5, ptr addrspace(5) %"84", align 8
+  br label %"45"
 
-"13":                                             ; preds = %"44"
-  %6 = load i64, ptr addrspace(5) %"49", align 8
-  %"55" = add i64 %6, 1
-  store i64 %"55", ptr addrspace(5) %"50", align 8
-  br label %"15"
+"45":                                             ; preds = %"79"
+  %6 = load i64, ptr addrspace(5) %"84", align 8
+  %"90" = add i64 %6, 1
+  store i64 %"90", ptr addrspace(5) %"85", align 8
+  br label %"47"
 
-"15":                                             ; preds = %"13"
-  %7 = load i64, ptr addrspace(5) %"48", align 8
-  %8 = load i64, ptr addrspace(5) %"50", align 8
-  %"60" = inttoptr i64 %7 to ptr
-  store i64 %8, ptr %"60", align 8
+"47":                                             ; preds = %"45"
+  %7 = load i64, ptr addrspace(5) %"83", align 8
+  %8 = load i64, ptr addrspace(5) %"85", align 8
+  %"95" = inttoptr i64 %7 to ptr
+  store i64 %8, ptr %"95", align 8
   ret void
 }
 

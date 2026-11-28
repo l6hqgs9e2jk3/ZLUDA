@@ -424,6 +424,7 @@ test_ptx!(
 );
 test_ptx_with_32!(activemask, [0u32], [1u32]);
 test_ptx!(membar, [152731u32], [152731u32]);
+test_ptx!(envreg, [0u32], [1u32, 0u32, 0x80000000u32, 0u32]);
 test_ptx!(shared_unify_extern, [7681u64, 7682u64], [15363u64]);
 test_ptx!(shared_unify_local, [16752u64, 714u64], [17466u64]);
 // FIXME: This test currently fails for reasons outside of ZLUDA's control.

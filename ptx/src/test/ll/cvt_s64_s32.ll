@@ -1,31 +1,31 @@
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @cvt_s64_s32(ptr addrspace(4) byref(i64) %"40", ptr addrspace(4) byref(i64) %"41") #0 {
-  %"42" = alloca i64, align 8, addrspace(5)
-  %"43" = alloca i64, align 8, addrspace(5)
-  %"44" = alloca i32, align 4, addrspace(5)
-  %"45" = alloca i64, align 8, addrspace(5)
+define amdgpu_kernel void @cvt_s64_s32(ptr addrspace(4) byref(i64) %"75", ptr addrspace(4) byref(i64) %"76") #0 {
+  %"77" = alloca i64, align 8, addrspace(5)
+  %"78" = alloca i64, align 8, addrspace(5)
+  %"79" = alloca i32, align 4, addrspace(5)
+  %"80" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"39"
+  br label %"74"
 
-"39":                                             ; preds = %1
+"74":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  %2 = load i64, ptr addrspace(4) %"40", align 8
-  store i64 %2, ptr addrspace(5) %"42", align 8
-  %3 = load i64, ptr addrspace(4) %"41", align 8
-  store i64 %3, ptr addrspace(5) %"43", align 8
-  %4 = load i64, ptr addrspace(5) %"42", align 8
-  %"55" = inttoptr i64 %4 to ptr
-  %5 = load i32, ptr %"55", align 4
-  store i32 %5, ptr addrspace(5) %"44", align 4
-  %6 = load i32, ptr addrspace(5) %"44", align 4
-  %"50" = sext i32 %6 to i64
-  store i64 %"50", ptr addrspace(5) %"45", align 8
-  %7 = load i64, ptr addrspace(5) %"43", align 8
-  %8 = load i64, ptr addrspace(5) %"45", align 8
-  %"56" = inttoptr i64 %7 to ptr
-  store i64 %8, ptr %"56", align 8
+  %2 = load i64, ptr addrspace(4) %"75", align 8
+  store i64 %2, ptr addrspace(5) %"77", align 8
+  %3 = load i64, ptr addrspace(4) %"76", align 8
+  store i64 %3, ptr addrspace(5) %"78", align 8
+  %4 = load i64, ptr addrspace(5) %"77", align 8
+  %"90" = inttoptr i64 %4 to ptr
+  %5 = load i32, ptr %"90", align 4
+  store i32 %5, ptr addrspace(5) %"79", align 4
+  %6 = load i32, ptr addrspace(5) %"79", align 4
+  %"85" = sext i32 %6 to i64
+  store i64 %"85", ptr addrspace(5) %"80", align 8
+  %7 = load i64, ptr addrspace(5) %"78", align 8
+  %8 = load i64, ptr addrspace(5) %"80", align 8
+  %"91" = inttoptr i64 %7 to ptr
+  store i64 %8, ptr %"91", align 8
   ret void
 }
 

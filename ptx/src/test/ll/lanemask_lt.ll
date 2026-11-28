@@ -2,40 +2,40 @@
 declare hidden i32 @__zluda_ptx_impl_sreg_lanemask_lt() #0
 
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @lanemask_lt(ptr addrspace(4) byref(i64) %"44", ptr addrspace(4) byref(i64) %"45") #1 {
-  %"46" = alloca i64, align 8, addrspace(5)
-  %"47" = alloca i64, align 8, addrspace(5)
-  %"48" = alloca i32, align 4, addrspace(5)
-  %"49" = alloca i32, align 4, addrspace(5)
-  %"50" = alloca i32, align 4, addrspace(5)
+define amdgpu_kernel void @lanemask_lt(ptr addrspace(4) byref(i64) %"79", ptr addrspace(4) byref(i64) %"80") #1 {
+  %"81" = alloca i64, align 8, addrspace(5)
+  %"82" = alloca i64, align 8, addrspace(5)
+  %"83" = alloca i32, align 4, addrspace(5)
+  %"84" = alloca i32, align 4, addrspace(5)
+  %"85" = alloca i32, align 4, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"42"
+  br label %"77"
 
-"42":                                             ; preds = %1
+"77":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  %2 = load i64, ptr addrspace(4) %"44", align 8
-  store i64 %2, ptr addrspace(5) %"46", align 8
-  %3 = load i64, ptr addrspace(4) %"45", align 8
-  store i64 %3, ptr addrspace(5) %"47", align 8
-  %4 = load i64, ptr addrspace(5) %"46", align 8
-  %"64" = inttoptr i64 %4 to ptr
-  %5 = load i32, ptr %"64", align 4
-  store i32 %5, ptr addrspace(5) %"48", align 4
-  %6 = load i32, ptr addrspace(5) %"48", align 4
-  %"65" = add i32 %6, 1
-  store i32 %"65", ptr addrspace(5) %"49", align 4
-  %"40" = call i32 @__zluda_ptx_impl_sreg_lanemask_lt()
-  store i32 %"40", ptr addrspace(5) %"50", align 4
-  %7 = load i32, ptr addrspace(5) %"49", align 4
-  %8 = load i32, ptr addrspace(5) %"50", align 4
-  %"68" = add i32 %7, %8
-  store i32 %"68", ptr addrspace(5) %"49", align 4
-  %9 = load i64, ptr addrspace(5) %"47", align 8
-  %10 = load i32, ptr addrspace(5) %"49", align 4
-  %"71" = inttoptr i64 %9 to ptr
-  store i32 %10, ptr %"71", align 4
+  %2 = load i64, ptr addrspace(4) %"79", align 8
+  store i64 %2, ptr addrspace(5) %"81", align 8
+  %3 = load i64, ptr addrspace(4) %"80", align 8
+  store i64 %3, ptr addrspace(5) %"82", align 8
+  %4 = load i64, ptr addrspace(5) %"81", align 8
+  %"99" = inttoptr i64 %4 to ptr
+  %5 = load i32, ptr %"99", align 4
+  store i32 %5, ptr addrspace(5) %"83", align 4
+  %6 = load i32, ptr addrspace(5) %"83", align 4
+  %"100" = add i32 %6, 1
+  store i32 %"100", ptr addrspace(5) %"84", align 4
+  %"75" = call i32 @__zluda_ptx_impl_sreg_lanemask_lt()
+  store i32 %"75", ptr addrspace(5) %"85", align 4
+  %7 = load i32, ptr addrspace(5) %"84", align 4
+  %8 = load i32, ptr addrspace(5) %"85", align 4
+  %"103" = add i32 %7, %8
+  store i32 %"103", ptr addrspace(5) %"84", align 4
+  %9 = load i64, ptr addrspace(5) %"82", align 8
+  %10 = load i32, ptr addrspace(5) %"84", align 4
+  %"106" = inttoptr i64 %9 to ptr
+  store i32 %10, ptr %"106", align 4
   ret void
 }
 

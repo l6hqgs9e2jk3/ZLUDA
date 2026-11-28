@@ -2,20 +2,20 @@
 
 ; Function Attrs: denormal_fpenv(dynamic)
 define hidden void @incr_shared_2_global() #0 {
-  %"45" = alloca i64, align 8, addrspace(5)
+  %"80" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"42"
+  br label %"77"
 
-"42":                                             ; preds = %1
+"77":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
   %2 = load i64, ptr addrspace(3) @shared_mem, align 8
-  store i64 %2, ptr addrspace(5) %"45", align 8
-  %3 = load i64, ptr addrspace(5) %"45", align 8
-  %"47" = add i64 %3, 2
-  store i64 %"47", ptr addrspace(5) %"45", align 8
-  %4 = load i64, ptr addrspace(5) %"45", align 8
+  store i64 %2, ptr addrspace(5) %"80", align 8
+  %3 = load i64, ptr addrspace(5) %"80", align 8
+  %"82" = add i64 %3, 2
+  store i64 %"82", ptr addrspace(5) %"80", align 8
+  %4 = load i64, ptr addrspace(5) %"80", align 8
   store i64 %4, ptr addrspace(3) @shared_mem, align 8
   ret void
 }
@@ -24,37 +24,37 @@ define hidden void @incr_shared_2_global() #0 {
 declare void @llvm.amdgcn.s.dcache.inv() #1
 
 ; Function Attrs: denormal_fpenv(preservesign)
-define amdgpu_kernel void @extern_shared_call(ptr addrspace(4) byref(i64) %"50", ptr addrspace(4) byref(i64) %"51") #2 {
-  %"52" = alloca i64, align 8, addrspace(5)
-  %"53" = alloca i64, align 8, addrspace(5)
-  %"54" = alloca i64, align 8, addrspace(5)
+define amdgpu_kernel void @extern_shared_call(ptr addrspace(4) byref(i64) %"85", ptr addrspace(4) byref(i64) %"86") #2 {
+  %"87" = alloca i64, align 8, addrspace(5)
+  %"88" = alloca i64, align 8, addrspace(5)
+  %"89" = alloca i64, align 8, addrspace(5)
   br label %1
 
 1:                                                ; preds = %0
-  br label %"43"
+  br label %"78"
 
-"43":                                             ; preds = %1
+"78":                                             ; preds = %1
   call void @llvm.amdgcn.s.dcache.inv()
-  %2 = load i64, ptr addrspace(4) %"50", align 8
-  store i64 %2, ptr addrspace(5) %"52", align 8
-  %3 = load i64, ptr addrspace(4) %"51", align 8
-  store i64 %3, ptr addrspace(5) %"53", align 8
-  %4 = load i64, ptr addrspace(5) %"52", align 8
-  %"65" = inttoptr i64 %4 to ptr addrspace(1)
-  %5 = load i64, ptr addrspace(1) %"65", align 8
-  store i64 %5, ptr addrspace(5) %"54", align 8
-  %6 = load i64, ptr addrspace(5) %"54", align 8
+  %2 = load i64, ptr addrspace(4) %"85", align 8
+  store i64 %2, ptr addrspace(5) %"87", align 8
+  %3 = load i64, ptr addrspace(4) %"86", align 8
+  store i64 %3, ptr addrspace(5) %"88", align 8
+  %4 = load i64, ptr addrspace(5) %"87", align 8
+  %"100" = inttoptr i64 %4 to ptr addrspace(1)
+  %5 = load i64, ptr addrspace(1) %"100", align 8
+  store i64 %5, ptr addrspace(5) %"89", align 8
+  %6 = load i64, ptr addrspace(5) %"89", align 8
   store i64 %6, ptr addrspace(3) @shared_mem, align 8
   call void @incr_shared_2_global()
-  br label %"44"
+  br label %"79"
 
-"44":                                             ; preds = %"43"
+"79":                                             ; preds = %"78"
   %7 = load i64, ptr addrspace(3) @shared_mem, align 8
-  store i64 %7, ptr addrspace(5) %"54", align 8
-  %8 = load i64, ptr addrspace(5) %"53", align 8
-  %9 = load i64, ptr addrspace(5) %"54", align 8
-  %"68" = inttoptr i64 %8 to ptr addrspace(1)
-  store i64 %9, ptr addrspace(1) %"68", align 8
+  store i64 %7, ptr addrspace(5) %"89", align 8
+  %8 = load i64, ptr addrspace(5) %"88", align 8
+  %9 = load i64, ptr addrspace(5) %"89", align 8
+  %"103" = inttoptr i64 %8 to ptr addrspace(1)
+  store i64 %9, ptr addrspace(1) %"103", align 8
   ret void
 }
 
