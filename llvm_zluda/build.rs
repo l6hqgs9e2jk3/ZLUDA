@@ -117,15 +117,20 @@ fn try_use_ninja(cmake: &mut Config) {
 // We resort to this garbage because Cargo is ideologically opposed to
 // being useful, see here: https://github.com/rust-lang/cargo/issues/11054
 fn try_get_build_profile_name() -> String {
-    let mut path = PathBuf::from(env::var("OUT_DIR").unwrap());
-    path.pop();
-    path.pop();
-    path.pop();
-    let name = path.file_name().unwrap().to_str().unwrap();
-    if !["debug", "dev-llvm", "release", "release-lto"].contains(&name) {
-        panic!("Unknown build profile: {}", name);
-    }
-    name.to_string()
+    // Walk up from OUT_DIR instead of popping a fixed number of components:
+    // old cargo layout is <profile>/build/<pkg>-<hash>/out, newer cargo uses
+    // <profile>/build/<pkg>/<hash>/out
+    const PROFILES: [&str; 4] = ["debug", "dev-llvm", "release", "release-lto"];
+    let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
+    out_dir
+        .ancestors()
+        .skip(1)
+        .find_map(|p| {
+            let name = p.file_name()?.to_str()?;
+            let has_build_dir = p.join("build").is_dir();
+            (PROFILES.contains(&name) && has_build_dir).then(|| name.to_string())
+        })
+        .unwrap_or_else(|| panic!("Unknown build profile for OUT_DIR: {}", out_dir.display()))
 }
 
 fn get_llvm_build_path(llvm_build_dir: &PathBuf, cmake_profile: &str) -> PathBuf {
