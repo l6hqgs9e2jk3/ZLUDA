@@ -152,6 +152,7 @@ cuda_macros::cuda_function_declarations!(
             cuKernelGetAttribute,
             cuKernelGetFunction,
             cuKernelSetAttribute,
+            cuLaunchCooperativeKernel,
             cuLaunchKernel,
             cuLaunchKernelEx,
             cuLibraryGetGlobal,

@@ -732,27 +732,86 @@ pub(crate) unsafe fn launch_kernel_ex(
     kernel_params: *mut *mut ::core::ffi::c_void,
     extra: *mut *mut ::core::ffi::c_void,
 ) -> CUresult {
-    let attrs = std::slice::from_raw_parts(config.attrs, config.numAttrs as usize);
-    if attrs.iter().any(|&attr| {
-        !(attr.id == CUlaunchAttributeID::CU_LAUNCH_ATTRIBUTE_PROGRAMMATIC_STREAM_SERIALIZATION
-            && attr.value.programmaticStreamSerializationAllowed == 0)
-    }) {
+    let attrs = if config.numAttrs == 0 {
+        &[]
+    } else {
+        std::slice::from_raw_parts(config.attrs, config.numAttrs as usize)
+    };
+    let mut cooperative = false;
+    for attr in attrs {
+        if attr.id == CUlaunchAttributeID::CU_LAUNCH_ATTRIBUTE_PROGRAMMATIC_STREAM_SERIALIZATION
+            && attr.value.programmaticStreamSerializationAllowed == 0
+        {
+            continue;
+        }
+        if attr.id == CUlaunchAttributeID::CU_LAUNCH_ATTRIBUTE_COOPERATIVE {
+            cooperative = attr.value.cooperative != 0;
+            continue;
+        }
         return CUresult::ERROR_NOT_SUPPORTED;
     }
-    function::launch_kernel(
-        f,
-        config.gridDimX,
-        config.gridDimY,
-        config.gridDimZ,
-        config.blockDimX,
-        config.blockDimY,
-        config.blockDimZ,
-        config.sharedMemBytes,
-        FromCuda::<_, CUerror>::from_cuda(&config.hStream)?,
-        kernel_params,
-        extra,
-    )?;
+    let stream = FromCuda::<_, CUerror>::from_cuda(&config.hStream)?;
+    if cooperative {
+        if !extra.is_null() {
+            return CUresult::ERROR_NOT_SUPPORTED;
+        }
+        launch_cooperative_kernel(
+            f,
+            config.gridDimX,
+            config.gridDimY,
+            config.gridDimZ,
+            config.blockDimX,
+            config.blockDimY,
+            config.blockDimZ,
+            config.sharedMemBytes,
+            stream,
+            kernel_params,
+        )?;
+    } else {
+        function::launch_kernel(
+            f,
+            config.gridDimX,
+            config.gridDimY,
+            config.gridDimZ,
+            config.blockDimX,
+            config.blockDimY,
+            config.blockDimZ,
+            config.sharedMemBytes,
+            stream,
+            kernel_params,
+            extra,
+        )?;
+    }
     Ok(())
+}
+
+// Cooperative launch guarantees that all blocks are resident at the same time,
+// which is required by cooperative groups grid sync. The grid sync workspace
+// itself is provided by the compiler, see `%envreg` handling in ptx crate
+pub(crate) unsafe fn launch_cooperative_kernel(
+    f: &function::Function,
+    grid_dim_x: ::core::ffi::c_uint,
+    grid_dim_y: ::core::ffi::c_uint,
+    grid_dim_z: ::core::ffi::c_uint,
+    block_dim_x: ::core::ffi::c_uint,
+    block_dim_y: ::core::ffi::c_uint,
+    block_dim_z: ::core::ffi::c_uint,
+    shared_mem_bytes: ::core::ffi::c_uint,
+    stream: hipStream_t,
+    kernel_params: *mut *mut ::core::ffi::c_void,
+) -> hipError_t {
+    hipModuleLaunchCooperativeKernel(
+        f.base,
+        grid_dim_x,
+        grid_dim_y,
+        grid_dim_z,
+        block_dim_x,
+        block_dim_y,
+        block_dim_z,
+        shared_mem_bytes,
+        stream,
+        kernel_params,
+    )
 }
 
 pub(crate) unsafe fn get_error_string(
